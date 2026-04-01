@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran Wisata Raja Ampat</title>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f4f7f6;
+        }
+        .container {
+            width: 60%;
+            margin: 30px auto;
+            overflow: hidden;
+            padding: 30px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2980b9;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Menjaga lebar tetap 100% */
+            font-size: 16px;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2980b9;
+            outline: none;
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-top: 5px;
+        }
+        .radio-group label, .checkbox-group label {
+            font-weight: normal;
+            display: inline;
+            margin-bottom: 0;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .note {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        /* Responsive styling */
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Formulir Pendaftaran Wisata</h1>
+        <p class="subtitle">Silakan isi formulir di bawah ini untuk mengamankan slot petualangan Anda di Raja Ampat.</p>
+
+        <form action="#" method="POST" enctype="multipart/form-data">
+            
+            <div class="form-group">
+                <label for="nama_lengkap">Nama Lengkap *</label>
+                <input type="text" id="nama_lengkap" name="nama_lengkap" placeholder="Sesuai KTP / Paspor" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Alamat Email *</label>
+                <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="telepon">Nomor WhatsApp *</label>
+                <input type="tel" id="telepon" name="telepon" placeholder="Contoh: 08123456789" required>
+            </div>
+
+            <div class="form-group">
+                <label>Kategori Wisatawan *</label>
+                <div class="radio-group">
+                    <input type="radio" id="domestik" name="kategori_wisatawan" value="Domestik" required>
+                    <label for="domestik">Wisatawan Domestik</label>
+                    
+                    <input type="radio" id="mancanegara" name="kategori_wisatawan" value="Mancanegara">
+                    <label for="mancanegara">Wisatawan Mancanegara</label>
+                </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #ddd; margin: 25px 0;">
+
+            <div class="form-group">
+                <label for="paket_wisata">Pilihan Paket Durasi *</label>
+                <select id="paket_wisata" name="paket_wisata" required>
+                    <option value="" disabled selected>-- Pilih Paket --</option>
+                    <option value="2h1m">Paket 2 Hari 1 Malam</option>
+                    <option value="3h2m">Paket 3 Hari 2 Malam</option>
+                    <option value="4h3m">Paket 4 Hari 3 Malam</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tanggal_berangkat">Tanggal Keberangkatan *</label>
+                <input type="date" id="tanggal_berangkat" name="tanggal_berangkat" required>
+            </div>
+
+            <div class="form-group">
+                <label for="jumlah_peserta">Jumlah Peserta *</label>
+                <input type="number" id="jumlah_peserta" name="jumlah_peserta" min="1" placeholder="1" required>
+            </div>
+
+            <div class="form-group">
+                <label>Fasilitas Tambahan (Opsional)</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="alat_snorkeling" name="fasilitas_tambahan[]" value="Snorkeling">
+                    <label for="alat_snorkeling">Sewa Alat Snorkeling</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="alat_diving" name="fasilitas_tambahan[]" value="Diving">
+                    <label for="alat_diving">Sewa Alat Diving</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="catatan_khusus">Catatan Khusus / Alergi Makanan</label>
+                <textarea id="catatan_khusus" name="catatan_khusus" rows="4" placeholder="Tuliskan jika ada permintaan khusus atau alergi..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="bukti_transfer">Unggah Bukti Transfer DP *</label>
+                <input type="file" id="bukti_transfer" name="bukti_transfer" accept="image/*,.pdf" required>
+                <p class="note">Format yang diperbolehkan: JPG, PNG, atau PDF. Maksimal 2MB.</p>
+            </div>
+
+            <button type="submit">Kirim Pendaftaran</button>
+        </form>
+    </div>
+
+</body>
+</html>
